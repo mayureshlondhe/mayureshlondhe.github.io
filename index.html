@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="format-detection" content="email=no">
+
+    <title>Mayuresh Londhe — Mathematician</title>
+
+    <meta name="description"
+          content="Mayuresh Londhe, TÜBİTAK Postdoctoral Fellow at Sabancı University. Research in complex analysis, holomorphic dynamics, arithmetic equidistribution, and potential theory.">
+    <meta name="author" content="Mayuresh Londhe">
+
+    <link rel="icon" href="assets/favicon.svg">
+
+    <!-- Social previews. At deployment, replace the example URL below with
+         the public homepage URL, including its trailing slash. Uncomment
+         the next two tags and prefix both image paths with that same URL.
+    <link rel="canonical" href="https://example.org/">
+    <meta property="og:url" content="https://example.org/">
+    -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Mayuresh Londhe — Mathematician">
+    <meta property="og:description"
+          content="TÜBİTAK Postdoctoral Fellow at Sabancı University working in complex analysis, holomorphic dynamics, arithmetic equidistribution, and potential theory.">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Mayuresh Londhe — Mathematician">
+    <meta name="twitter:description"
+          content="TÜBİTAK Postdoctoral Fellow at Sabancı University working in complex analysis, holomorphic dynamics, arithmetic equidistribution, and potential theory.">
+
+    <meta property="og:image" content="assets/social.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Mayuresh Londhe, mathematician, beside a Julia set">
+    <meta name="twitter:image" content="assets/social.jpg">
+    <meta name="twitter:image:alt" content="Mayuresh Londhe, mathematician, beside a Julia set">
+
+    <meta name="theme-color" content="#ffffff">
+    <script>
+      // Apply the preferred theme before loading the stylesheet.
+      (() => {
+        const root = document.documentElement;
+        try {
+          const value = localStorage.getItem('theme');
+          if (value === 'light' || value === 'dark') root.dataset.theme = value;
+        } catch {
+          // Use the system preference when storage is unavailable.
+        }
+        const preference = root.dataset.theme;
+        const dark = preference ? preference === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        root.classList.toggle('dark', dark);
+      })();
+    </script>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="script.js"></script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Mayuresh Londhe",
+        "jobTitle": "TÜBİTAK Postdoctoral Fellow",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Sabancı University"
+        },
+        "description": "Mathematician studying complex analysis in one and several variables, holomorphic dynamics, arithmetic equidistribution, and potential theory."
+      }
+    </script>
+  </head>
+
+  <body>
+    <a href="#content" class="skip">Skip to content</a>
+
+    <header>
+      <div class="wrap top">
+        <nav aria-label="Profile">
+          <div class="tabs">
+            <a id="tab-home" href="#home">Home</a>
+            <a id="tab-publications" href="#publications">Publications</a>
+            <a id="tab-teaching" href="#teaching">Teaching</a>
+            <a id="tab-talks" href="#talks">Talks</a>
+          </div>
+        </nav>
+
+        <button class="theme" type="button" hidden aria-label="Switch to dark mode">
+          <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.8 14.3A9.2 9.2 0 0 1 9.7 3.2a9.1 9.1 0 1 0 11.1 11.1Z"/>
+          </svg>
+          <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="content" tabindex="-1">
+      <!-- Home -->
+      <section id="home" class="panel wrap" aria-labelledby="name">
+        <div class="bio">
+          <h1 id="name">Mayuresh Londhe</h1>
+          <p class="introduction">
+            I am a TÜBİTAK Postdoctoral Fellow at
+            <a href="https://www.sabanciuniv.edu/en" target="_blank" rel="noopener noreferrer">Sabancı University</a>.
+          </p>
+
+          <p>
+            Previously, I was a Zorn Postdoctoral Fellow at
+            <a href="https://bloomington.iu.edu/" target="_blank" rel="noopener noreferrer">Indiana University Bloomington</a>,
+            where my mentor was Prof.&nbsp;Norm Levenberg. I received my Ph.D. in Mathematics from the
+            <a href="https://www.iisc.ac.in/" target="_blank" rel="noopener noreferrer">Indian Institute of Science</a>
+            in March 2022 under the supervision of
+            <a href="https://math.iisc.ac.in/~bharali/" target="_blank" rel="noopener noreferrer">Prof.&nbsp;Gautam Bharali</a>.
+          </p>
+
+          <section class="interests" aria-labelledby="interests-label">
+            <strong id="interests-label">Research interests</strong>
+            <p>Complex analysis in one and several variables, holomorphic dynamics,
+              arithmetic equidistribution, and potential theory.</p>
+          </section>
+
+          <address id="contact" aria-labelledby="contact-label">
+            <strong id="contact-label">Contact</strong>
+            <p>
+              Faculty of Engineering and Natural Sciences<br>
+              Sabanci University<br>
+              Istanbul, Turkey
+            </p>
+            <span class="email-row">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="2" y="4.5" width="20" height="15" rx="2.5"/>
+                <path d="m3 6 8 6a1.7 1.7 0 0 0 2 0l8-6"/>
+              </svg>
+              <span class="email">mayuresh.londhe [at] sabanciuniv [dot] edu</span>
+            </span>
+          </address>
+        </div>
+
+        <figure class="julia">
+          <div class="julia-plot">
+            <img
+              src="assets/julia-1280.webp"
+              srcset="assets/julia-800.webp 800w,
+                      assets/julia-1280.webp 1280w,
+                      assets/julia-1920.webp 1920w,
+                      assets/julia-2560.webp 2560w"
+              sizes="(max-width: 560px) min(147vw, 645px),
+                     (max-width: 800px) 738px,
+                     (max-width: 1000px) 99vw,
+                     min(96.12vw, 1208px)"
+              width="1280"
+              height="640"
+              fetchpriority="high"
+              decoding="async"
+              alt="The Julia set of z squared plus 0.32 plus 0.043i, with exterior equipotential curves. The plot is rotated for display."
+            >
+          </div>
+          <figcaption>
+            Julia set of
+            <span class="formula"><i>f</i>(<i>z</i>) = <i>z</i>² + 0.32 + 0.043<i>i</i></span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- Add new papers first. Numbering is automatic.
+           Replace a paper’s status paragraph with its citation and links on acceptance. -->
+      <section id="publications" class="panel wrap" aria-labelledby="heading-publications">
+        <h2 id="heading-publications">Publications &amp; preprints</h2>
+        <ol id="papers" class="entries" reversed>
+          <li>
+            <cite>Arithmetic probability measures</cite>
+            <p>
+              Submitted
+              <span class="paper-links">
+                <a
+                  href="https://arxiv.org/abs/2609.03939"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="arXiv:2609.03939 — Arithmetic probability measures"
+                >arXiv:2609.03939</a>
+              </span>
+            </p>
+          </li>
+
+          <li>
+            <cite>On the Schur–Siegel–Smyth trace problem</cite>
+            <span class="author">with Norm Levenberg</span>
+            <p>
+              Submitted · expands on part of
+              <a
+                href="https://arxiv.org/abs/2504.11599"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="arXiv:2504.11599 — Equidistribution of the conjugates of algebraic units"
+                aria-label="arXiv:2504.11599 — Equidistribution of the conjugates of algebraic units"
+              >arXiv:2504.11599</a>
+            </p>
+          </li>
+
+          <li>
+            <cite>Equidistribution in ℂ²</cite>
+            <span class="author">with Norm Levenberg</span>
+            <p>
+              <i>Journal of Geometric Analysis</i> (to appear) · expands on part of
+              <a
+                href="https://arxiv.org/abs/2504.11599"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="arXiv:2504.11599 — Equidistribution of the conjugates of algebraic units"
+                aria-label="arXiv:2504.11599 — Equidistribution of the conjugates of algebraic units"
+              >arXiv:2504.11599</a>
+            </p>
+          </li>
+
+          <li>
+            <cite>Around Fekete's theorem</cite>
+            <span class="author">with Norm Levenberg</span>
+            <p>
+              <i>Potential Analysis</i> 64 (2026), no. 1, Paper No. 2, 18 pp.
+              <span class="paper-links">
+                <a
+                  href="https://doi.org/10.1007/s11118-025-10262-9"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="DOI: 10.1007/s11118-025-10262-9"
+                  aria-label="DOI for Around Fekete&#x27;s theorem"
+                >DOI</a>
+                <a
+                  href="https://arxiv.org/abs/2404.06446"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="arXiv:2404.06446 — Around Fekete&#x27;s theorem"
+                >arXiv:2404.06446</a>
+              </span>
+            </p>
+          </li>
+
+          <li>
+            <cite>Ergodicity in the dynamics of holomorphic correspondences</cite>
+            <p>
+              <i>Annales Fennici Mathematici</i> 49 (2024), no. 2, 695–712.
+              <span class="paper-links">
+                <a
+                  href="https://doi.org/10.54330/afm.152565"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="DOI: 10.54330/afm.152565"
+                  aria-label="DOI for Ergodicity in the dynamics of holomorphic correspondences"
+                >DOI</a>
+                <a
+                  href="https://arxiv.org/abs/2301.06688"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="arXiv:2301.06688 — Ergodicity in the dynamics of holomorphic correspondences"
+                >arXiv:2301.06688</a>
+              </span>
+            </p>
+          </li>
+
+          <li>
+            <cite>Recurrence in the dynamics of meromorphic correspondences &amp; holomorphic semigroups</cite>
+            <p>
+              <i>Indiana University Mathematics Journal</i> 71 (2022), no. 3, 1131–1154.
+              <span class="paper-links">
+                <a
+                  href="https://doi.org/10.1512/iumj.2022.71.9753"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="DOI: 10.1512/iumj.2022.71.9753"
+                  aria-label="DOI for Recurrence in the dynamics of meromorphic correspondences &amp; holomorphic semigroups"
+                >DOI</a>
+                <a
+                  href="https://arxiv.org/abs/2105.01012"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="arXiv:2105.01012 — Recurrence in the dynamics of meromorphic correspondences &amp; holomorphic semigroups"
+                >arXiv:2105.01012</a>
+              </span>
+            </p>
+          </li>
+
+          <li>
+            <cite>On a spectral version of Cartan's theorem</cite>
+            <span class="author">with S. Bera and V. S. Chandel</span>
+            <p>
+              <i>Journal of Geometric Analysis</i> 32 (2022), no. 2, Paper No. 70, 27 pp.
+              <span class="paper-links">
+                <a
+                  href="https://doi.org/10.1007/s12220-021-00833-8"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="DOI: 10.1007/s12220-021-00833-8"
+                  aria-label="DOI for On a spectral version of Cartan&#x27;s theorem"
+                >DOI</a>
+                <a
+                  href="https://arxiv.org/abs/2105.11284"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="arXiv:2105.11284 — On a spectral version of Cartan&#x27;s theorem"
+                >arXiv:2105.11284</a>
+              </span>
+            </p>
+          </li>
+
+          <li>
+            <cite>Dynamics of polynomial semigroups: measures, potentials, and external fields</cite>
+            <p>
+              <i>Journal d’Analyse Mathématique</i> 147 (2022), no. 1, 165–200.
+              <span class="paper-links">
+                <a
+                  href="https://doi.org/10.1007/s11854-022-0216-5"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="DOI: 10.1007/s11854-022-0216-5"
+                  aria-label="DOI for Dynamics of polynomial semigroups: measures, potentials, and external fields"
+                >DOI</a>
+                <a
+                  href="https://arxiv.org/abs/2004.02792"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="arXiv:2004.02792 — Dynamics of polynomial semigroups: measures, potentials, and external fields"
+                >arXiv:2004.02792</a>
+              </span>
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Teaching -->
+      <section id="teaching" class="panel wrap" aria-labelledby="heading-teaching">
+        <h2 id="heading-teaching">Teaching</h2>
+
+        <h3 id="school-1">Instructor <span>Indiana University</span></h3>
+        <dl class="entries" aria-labelledby="school-1">
+          <div>
+            <dt>Spring 2025</dt>
+            <dd>Calculus III <bdi class="course-code">(M 311)</bdi></dd>
+          </div>
+          <div>
+            <dt>Fall 2024</dt>
+            <dd>Linear Algebra &amp; Applications <bdi class="course-code">(M 301)</bdi></dd>
+          </div>
+          <div>
+            <dt>Spring 2024</dt>
+            <dd>Calculus II <bdi class="course-code">(M 212)</bdi></dd>
+          </div>
+          <div>
+            <dt>Spring 2024</dt>
+            <dd>Honors Elementary Complex Variables <bdi class="course-code">(S 415)</bdi></dd>
+          </div>
+          <div>
+            <dt>Fall 2023</dt>
+            <dd>Calculus I <bdi class="course-code">(M 211)</bdi></dd>
+          </div>
+          <div>
+            <dt>Spring 2023</dt>
+            <dd>Calculus II <bdi class="course-code">(M 212)</bdi></dd>
+          </div>
+          <div>
+            <dt>Fall 2022</dt>
+            <dd>Brief Survey of Calculus 1 <bdi class="course-code">(M 119)</bdi></dd>
+          </div>
+        </dl>
+
+        <h3 id="school-2">Teaching Assistant <span>Indian Institute of Science</span></h3>
+        <dl class="entries" aria-labelledby="school-2">
+          <div>
+            <dt>Spring 2020</dt>
+            <dd>Analysis and Linear Algebra 2</dd>
+          </div>
+          <div>
+            <dt>July 2019</dt>
+            <dd>Riemannian Geometry <span>(workshop)</span></dd>
+          </div>
+          <div>
+            <dt>Fall 2018</dt>
+            <dd>Functional Analysis</dd>
+          </div>
+          <div>
+            <dt>Fall 2017</dt>
+            <dd>Analysis and Linear Algebra 1</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- Talks: use class="break" to add space before each previous year. -->
+      <section id="talks" class="panel wrap" aria-labelledby="heading-talks">
+        <h2 id="heading-talks">Invited talks</h2>
+
+        <img
+          class="lecture"
+          src="assets/lecture-864.webp"
+          srcset="assets/lecture-576.webp 576w,
+                  assets/lecture-864.webp 864w,
+                  assets/lecture-1152.webp 1152w"
+          sizes="(max-width: 560px) 90vw, (max-width: 647px) 89vw, 576px"
+          width="864"
+          height="486"
+          loading="lazy"
+          decoding="async"
+          alt="Mayuresh Londhe lecturing on arithmetic probability measures at Nesin Mathematics Village"
+        >
+
+        <dl class="entries" id="talks-list">
+          <div>
+            <dt>Dec 2026</dt>
+            <dd>
+              Geometry of Sparse Sets workshop
+              <span>ICTS, Bangalore, India</span>
+            </dd>
+          </div>
+          <div>
+            <dt>Sep 2026</dt>
+            <dd>
+              Special Seminar
+              <span>IIT Madras, Chennai, India</span>
+            </dd>
+          </div>
+          <div>
+            <dt>June 2026</dt>
+            <dd>
+              Randomness in Complex Analysis and Geometry
+              <span>Nesin Mathematics Village, Izmir, Turkey</span>
+            </dd>
+          </div>
+          <div>
+            <dt>Jan 2026</dt>
+            <dd>
+              Analysis Seminar
+              <span>IIT Bombay, Mumbai, India</span>
+            </dd>
+          </div>
+
+          <div class="break">
+            <dt>Dec 2025</dt>
+            <dd>
+              Workshop on Several Complex Variables
+              <span>UCOST, Dehradun, India</span>
+            </dd>
+          </div>
+          <div>
+            <dt>Mar 2025</dt>
+            <dd>
+              Dynamical Systems Seminar
+              <span>Indiana University, Indianapolis, USA</span>
+            </dd>
+          </div>
+
+          <div class="break">
+            <dt>Oct 2024</dt>
+            <dd>
+              Geometry Seminar
+              <span>Purdue University, West Lafayette, USA</span>
+            </dd>
+          </div>
+          <div>
+            <dt>Oct 2024</dt>
+            <dd>
+              Harmonic Analysis and SCV Seminar
+              <span>Ohio State University, Columbus, USA</span>
+            </dd>
+          </div>
+          <div>
+            <dt>Aug 2024</dt>
+            <dd>
+              Algebra Seminar
+              <span>Indiana University, Bloomington, USA</span>
+            </dd>
+          </div>
+          <div>
+            <dt>June 2024</dt>
+            <dd>
+              Research Workshop &amp; Conference in CR Geometry
+              <span>TIFR Centre for Applicable Mathematics, Bangalore, India</span>
+            </dd>
+          </div>
+          <div>
+            <dt>Apr 2024</dt>
+            <dd>
+              AMS Special Session on Panorama of Holomorphic Dynamics
+              <span>University of Wisconsin, Milwaukee, USA</span>
+            </dd>
+          </div>
+
+          <div class="break">
+            <dt>July 2023</dt>
+            <dd>
+              Current Themes in Complex Dynamics Conference
+              <span>Institut de Mathématiques de Toulouse, Toulouse, France</span>
+            </dd>
+          </div>
+          <div>
+            <dt>Mar 2023</dt>
+            <dd>
+              Dynamical Systems Seminar
+              <span>Indiana University-Purdue University, Indianapolis, USA</span>
+            </dd>
+          </div>
+
+          <div class="break">
+            <dt>Oct 2022</dt>
+            <dd>
+              Midwestern Workshop on Asymptotic Analysis 2022
+              <span>Purdue University, Fort Wayne, USA</span>
+            </dd>
+          </div>
+
+          <div class="break">
+            <dt>Oct 2021</dt>
+            <dd>
+              Virtual East-West Several Complex Variables Seminar
+              <span>Texas A&amp;M Qatar, Doha, Qatar</span>
+            </dd>
+          </div>
+          <div>
+            <dt>Aug 2021</dt>
+            <dd>
+              The Infosys–Chandrasekharan Random Geometry Centre Colloquium
+              <span>ICTS, Bangalore, India</span>
+            </dd>
+          </div>
+          <div>
+            <dt>June 2021</dt>
+            <dd>
+              ComPlane: the next generation
+              <span>Online (supported by National University of Ireland)</span>
+            </dd>
+          </div>
+        </dl>
+      </section>
+    </main>
+  </body>
+</html>

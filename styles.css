@@ -1,0 +1,697 @@
+/* Colors and type */
+:root {
+  color-scheme: light;
+  --paper: #fff;
+  --ink: #171a21;
+  --text: #40444c;
+  --secondary: #606570;
+  --hairline: #e1e6ee;
+  --blue: #244ed0;
+  --header: 84px;
+  --tab-height: max(46px, 1.55rem);
+  --sans: "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
+  --heading: "Avenir Next", var(--sans);
+  --entry-size: 1.0625rem;
+  --detail-size: .9375rem;
+  --caption-size: .875rem;
+}
+
+:root.dark {
+  color-scheme: dark;
+  --paper: #10141d;
+  --ink: #f2f5fb;
+  --text: #d6dce7;
+  --secondary: #acb8cb;
+  --hairline: #2c3444;
+  --blue: #97b6ff;
+}
+
+/* Base styles */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  /* Leave room for two navigation rows when following a bookmark. */
+  scroll-padding-top: max(var(--header), 2 * var(--tab-height));
+  scrollbar-gutter: stable;
+}
+
+body, h1, h2, p, figure, ol, dl, dd {
+  margin: 0;
+}
+
+body {
+  background: var(--paper);
+  color: var(--text);
+  font: 1rem/1.55 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  width: min(1080px, 86%);
+  margin-inline: auto;
+}
+
+a {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+button {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* Indicate keyboard entry on the heading, even when the list exceeds the viewport. */
+.panel:focus-visible {
+  outline: none;
+}
+
+.panel:focus-visible :is(h1, h2) {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+}
+
+::selection {
+  background: #d5e2ff;
+  color: #161825;
+}
+
+.skip {
+  position: fixed;
+  top: -8rem;
+  left: 8px;
+  z-index: 5;
+  padding: 10px;
+  background: var(--paper);
+}
+
+.skip:focus {
+  top: 8px;
+}
+
+.icon {
+  width: 1em;
+  height: 1em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+[hidden], .dark .moon, html:not(.dark) .sun {
+  display: none !important;
+}
+
+/* Persistent top navigation */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--paper);
+}
+
+.top, .tabs {
+  display: flex;
+  align-items: center;
+}
+
+.top {
+  min-height: var(--header);
+  justify-content: flex-end;
+}
+
+nav a:hover, nav a[aria-selected="true"], .theme:hover {
+  color: var(--blue);
+}
+
+/* Allow a second row when a reader enlarges the text. */
+nav {
+  min-width: 0;
+}
+
+.tabs {
+  flex-wrap: wrap;
+  column-gap: clamp(22px, 2.6vw, 36px);
+}
+
+nav a[aria-selected="true"] {
+  text-decoration: underline;
+  text-underline-offset: .42em;
+  text-decoration-thickness: .1em;
+  text-decoration-skip-ink: none;
+}
+
+nav a {
+  display: flex;
+  align-items: center;
+  min-height: var(--tab-height);
+  color: var(--text);
+  font-size: 1rem;
+  letter-spacing: -.008em;
+  font-weight: 500;
+}
+
+.theme {
+  flex: none;
+  width: 42px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  margin: 0 -10px 0 26px;
+  color: var(--ink);
+}
+
+.theme svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Profile */
+/* Keep the outer Julia curves visible up to the viewport edge. */
+main {
+  overflow-x: clip;
+}
+
+.panel {
+  padding: clamp(22px, 2.5vw, 34px) 0 36px;
+}
+
+h1, h2 {
+  color: var(--ink);
+  font-family: var(--heading);
+  line-height: 1.12;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: clamp(2rem, 6vw, 3rem);
+  letter-spacing: -.04em;
+  margin-left: -.048em;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 2.5vw, 1.875rem);
+  letter-spacing: -.03em;
+  margin-bottom: 20px;
+}
+
+#home {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 5%;
+  align-items: center;
+  padding: clamp(44px, 4.35vw, 72px) 0 clamp(54px, 5.7vw, 88px);
+}
+
+.bio {
+  min-width: 0;
+  font-size: clamp(1rem, 1.45vw, 1.0625rem);
+  line-height: 1.56;
+  letter-spacing: -.004em;
+}
+
+.bio p {
+  max-width: 54ch;
+  text-wrap: pretty;
+}
+
+.bio > p {
+  max-width: 56ch;
+}
+
+.introduction {
+  margin-top: 16px;
+}
+
+.bio > p + p {
+  margin-top: 12px;
+}
+
+.interests, #contact {
+  margin-top: 28px;
+}
+
+#contact {
+  font-style: normal;
+  color: var(--secondary);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+#interests-label, #contact-label {
+  display: block;
+  font-size: 1rem;
+  line-height: 1.5;
+  margin-bottom: 5px;
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: -.015em;
+}
+
+.email-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.email-row .icon {
+  font-size: 15px;
+}
+
+.email {
+  color: var(--text);
+  overflow-wrap: anywhere;
+  -webkit-user-select: all;
+  user-select: all;
+}
+
+main a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (prefers-contrast: more), (forced-colors: active) {
+  main a {
+    text-decoration: underline;
+  }
+}
+
+/* Let the outer equipotentials pass behind the copy without changing the grid. */
+.bio, .julia figcaption {
+  position: relative;
+  z-index: 1;
+}
+
+.julia {
+  min-width: 0;
+  text-align: center;
+}
+
+.julia-plot {
+  position: relative;
+  aspect-ratio: 10 / 9;
+  pointer-events: none;
+}
+
+.julia img {
+  position: absolute;
+  left: -100%;
+  top: -33.333333%;
+  width: 300%;
+  height: auto;
+  filter: saturate(.88);
+}
+
+.dark .julia img {
+  filter: brightness(1.35) saturate(.8) contrast(.72) brightness(1.3);
+}
+
+figcaption {
+  margin-top: 6px;
+  font-size: var(--caption-size);
+  color: var(--secondary);
+}
+
+.formula {
+  display: inline-block;
+  font-family: Georgia, "Times New Roman", serif;
+  margin-left: 2px;
+  font-size: 1.075em;
+}
+
+/* Research, teaching and talks */
+.entries {
+  padding: 0;
+  line-height: 1.36;
+  overflow-wrap: anywhere;
+}
+
+dl.entries > div {
+  display: grid;
+  align-items: baseline;
+  grid-template-columns: 122px minmax(0, 1fr);
+  column-gap: 16px;
+  padding-block: 6px;
+}
+
+#papers {
+  padding-inline-start: 1.27rem;
+}
+
+#papers:has(> li:nth-child(10)) {
+  padding-inline-start: 1.85rem;
+}
+
+#papers li {
+  padding-block: 8px;
+  padding-inline-start: 8px;
+}
+
+#papers li::marker {
+  color: var(--secondary);
+  font-size: var(--detail-size);
+  font-variant-numeric: tabular-nums;
+}
+
+#talks .break {
+  margin-top: 6px;
+}
+
+cite, dd {
+  color: var(--ink);
+  font-weight: 500;
+  font-size: var(--entry-size);
+  letter-spacing: -.01em;
+  font-style: normal;
+}
+
+dt, .author, li p, dd span {
+  font-size: var(--detail-size);
+  font-weight: 400;
+  color: var(--secondary);
+}
+
+dt {
+  font-variant-numeric: tabular-nums;
+}
+
+.author {
+  display: inline-block;
+  margin-left: 6px;
+}
+
+li p {
+  margin-top: 2px;
+}
+
+/* Keep the links together when they fit, then wrap between identifiers. */
+.paper-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-left: 6px;
+}
+
+#papers a {
+  position: relative;
+  font-size: .875rem;
+  white-space: nowrap;
+}
+
+/* Larger tap targets without extra space between papers. */
+#papers a::after {
+  content: "";
+  position: absolute;
+  inset: -4px -3px;
+}
+
+h3 {
+  margin: 20px 0 7px;
+  font-family: var(--heading);
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -.018em;
+  color: var(--ink);
+}
+
+#teaching h3 span {
+  color: var(--secondary);
+  font-weight: 400;
+}
+
+#teaching h3 span::before {
+  content: "· ";
+}
+
+dl + h3 {
+  border-top: 1px solid var(--hairline);
+  margin-top: 14px;
+  padding-top: 17px;
+}
+
+.course-code {
+  white-space: nowrap;
+}
+
+#talks dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 1px 10px;
+}
+
+.lecture {
+  display: block;
+  width: min(100%, 576px);
+  height: auto;
+  margin: 0 auto 22px;
+  border-radius: 4px;
+}
+
+/* Responsive layouts */
+@media (max-width: 1000px) {
+  :root {
+    --entry-size: 1rem;
+  }
+
+  .wrap {
+    width: 89%;
+  }
+
+  #home {
+    grid-template-columns: 60% 37%;
+    gap: 3%;
+  }
+
+  dl.entries > div {
+    column-gap: 10px;
+  }
+
+  #talks dd {
+    display: block;
+  }
+
+  #talks dd span {
+    display: block;
+    margin-top: 1px;
+  }
+}
+
+@media (max-width: 800px) {
+  :root {
+    --header: 65px;
+    --detail-size: .875rem;
+    --caption-size: .8125rem;
+  }
+
+  .wrap {
+    width: min(89%, 630px);
+  }
+
+  .tabs {
+    column-gap: clamp(18px, 3.5vw, 28px);
+  }
+
+  .theme {
+    margin-left: auto;
+  }
+
+  #home {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+    padding: 18px 0 36px;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 10.4vw, 3rem);
+  }
+
+  .julia {
+    grid-area: 1 / 1;
+    width: 100%;
+  }
+
+  .julia-plot {
+    width: min(56vw, 246px);
+    margin-inline: auto;
+  }
+
+  .julia img {
+    -webkit-mask-image: linear-gradient(transparent 16%, black 25%, black 79%, transparent 88%);
+    mask-image: linear-gradient(transparent 16%, black 25%, black 79%, transparent 88%);
+  }
+
+  figcaption {
+    margin-top: 2px;
+  }
+
+  .bio {
+    font-size: 1.0625rem;
+  }
+
+  dl.entries > div {
+    grid-template-columns: 108px minmax(0, 1fr);
+  }
+
+  .author {
+    margin-left: 3px;
+  }
+}
+
+@media (max-width: 560px) {
+  .lecture {
+    margin-bottom: 14px;
+  }
+
+  :root {
+    --header: 59px;
+  }
+
+  .wrap {
+    width: 90%;
+  }
+
+  nav {
+    flex: 1;
+  }
+
+  .tabs {
+    justify-content: space-between;
+    column-gap: 3px;
+  }
+
+  .theme {
+    width: 36px;
+    margin: 0 -9px 0 6px;
+  }
+
+  .theme svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  nav a {
+    font-size: clamp(.875rem, 3.85vw, 1rem);
+  }
+
+  .julia-plot {
+    width: min(49vw, 215px);
+  }
+
+  #home {
+    padding-top: 12px;
+    gap: 24px;
+  }
+
+  .bio {
+    font-size: 1rem;
+  }
+
+  .interests, #contact {
+    margin-top: 22px;
+  }
+
+  #interests-label, #contact-label, #contact {
+    font-size: .9375rem;
+  }
+
+  h2 {
+    margin-bottom: 15px;
+  }
+
+  dl.entries > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+    padding-block: 7px;
+  }
+
+  cite {
+    display: block;
+  }
+
+  .author {
+    margin: 1px 0 0;
+  }
+
+  .paper-links {
+    margin-left: 3px;
+  }
+
+  #teaching h3 span {
+    display: block;
+  }
+
+  #teaching h3 span::before {
+    content: none;
+  }
+
+  #teaching .entries > div {
+    grid-template-columns: 87px minmax(0, 1fr);
+    gap: 6px;
+  }
+}
+
+@media (max-width: 350px) {
+  h2 {
+    font-size: clamp(1.625rem, 8vw, 1.75rem);
+  }
+
+  .top {
+    width: 94%;
+  }
+
+  #interests-label, #contact-label, #contact {
+    font-size: .875rem;
+  }
+
+  .theme {
+    margin-right: -6px;
+  }
+}
+
+@media print {
+  :root, :root.dark {
+    color-scheme: light;
+    --ink: black;
+    --text: black;
+    --secondary: #333;
+    --paper: white;
+    --blue: black;
+  }
+
+  header, figure, .lecture {
+    display: none !important;
+  }
+
+  #home, section.panel[hidden] {
+    display: block !important;
+  }
+
+  .panel, #home {
+    padding-block: 12px;
+  }
+
+  .entries > * {
+    break-inside: avoid;
+    padding-block: 5px;
+  }
+
+  h2, h3 {
+    break-after: avoid;
+  }
+}
