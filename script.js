@@ -1,46 +1,47 @@
-// The head script applies the saved theme before the first paint.
+// The small script in the document head sets the theme before the first paint.
 function setupTheme() {
-  const button = document.querySelector('.theme');
   const root = document.documentElement;
+  const button = document.querySelector('.theme');
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  const system = window.matchMedia('(prefers-color-scheme: dark)');
 
-  function refresh() {
+  function refreshTheme() {
     const dark = root.classList.contains('dark');
     button.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
-    document.querySelector('meta[name="theme-color"]').content = dark ? '#10141d' : '#ffffff';
+    themeColor.content = getComputedStyle(root).getPropertyValue('--paper').trim();
   }
+
+  system.addEventListener('change', () => {
+    if (root.dataset.theme) return;
+    root.classList.toggle('dark', system.matches);
+    refreshTheme();
+  });
 
   button.addEventListener('click', () => {
     const dark = root.classList.toggle('dark');
     root.dataset.theme = dark ? 'dark' : 'light';
-    refresh();
+    refreshTheme();
     try {
       localStorage.setItem('theme', root.dataset.theme);
     } catch {
-      // The selection still works for the current visit.
+      // The selected theme still works for this visit.
     }
   });
 
-  const system = window.matchMedia('(prefers-color-scheme: dark)');
-  system.addEventListener('change', () => {
-    if (root.dataset.theme) return;
-    root.classList.toggle('dark', system.matches);
-    refresh();
-  });
-
-  refresh();
+  refreshTheme();
   button.hidden = false;
 }
 
-// Without JavaScript the links jump to sections on a single page.
+// The navigation starts as ordinary anchor links so all sections work without JavaScript.
 function setupTabs() {
   const strip = document.querySelector('.tabs');
   const tabs = Array.from(strip.querySelectorAll('a'));
   const panels = tabs.map(tab => document.getElementById(tab.hash.slice(1)));
   const homeTitle = document.title;
-  const name = document.getElementById('name').textContent;
+  const count = tabs.length;
   let displayedHash;
 
-  function display(index) {
+  function show(index) {
     displayedHash = location.hash;
     tabs.forEach((tab, i) => {
       const selected = i === index;
@@ -48,45 +49,42 @@ function setupTabs() {
       tab.tabIndex = selected ? 0 : -1;
       panels[i].hidden = !selected;
     });
-    document.title = index === 0 ? homeTitle : tabs[index].textContent + ' — ' + name;
+    document.title = index === 0 ? homeTitle : `${tabs[index].textContent} — ${homeTitle}`;
   }
 
   function activate(index) {
     const { hash } = tabs[index];
     if (location.hash !== hash) {
       try {
-        // Keep a separate reading position for each visit to a tab.
+        // Save the reading position for this visit, even if a tab is visited more than once.
         history.replaceState({ ...history.state, scrollY: window.scrollY }, '');
         history.pushState(null, '', hash);
       } catch {
         location.hash = hash;
       }
     }
-    display(index);
+    show(index);
     window.scrollTo(0, 0);
     tabs[index].focus({ preventScroll: true });
   }
 
-  // Keep old bookmarks and direct links to items inside a section working.
-  const aliases = new Map([
-    ['about', 'home'],
-    ['tab-about', 'tab-home'],
-    ['work', 'publications'],
-  ]);
-
   function followLink() {
+    // The old #work link opens Publications. Unrecognized bookmarks open Home.
     const id = location.hash.slice(1);
-    const target = document.getElementById(aliases.get(id) || id);
+    const target = document.getElementById(id === 'work' ? 'publications' : id);
     const panel = target?.closest('.panel');
-    const index = panel ? panels.indexOf(panel) : tabs.indexOf(target);
-    const active = Math.max(0, index);
+    const index = Math.max(0, panel ? panels.indexOf(panel) : tabs.indexOf(target));
     const hadTabFocus = tabs.includes(document.activeElement);
 
-    display(active);
-    if (hadTabFocus) tabs[active].focus({ preventScroll: true });
+    show(index);
+    if (hadTabFocus) tabs[index].focus({ preventScroll: true });
+
     const savedY = history.state?.scrollY;
     if (Number.isFinite(savedY)) {
-      window.scrollTo(0, savedY);
+      // A bookmarked section can receive a native jump after popstate.
+      requestAnimationFrame(() => {
+        if (!panels[index].hidden) window.scrollTo(0, savedY);
+      });
     } else if (panel && target !== panel) {
       target.scrollIntoView({ block: 'nearest' });
     } else {
@@ -114,18 +112,18 @@ function setupTabs() {
       activate(index);
     });
 
-    const count = tabs.length;
-    const keys = new Map([
-      ['ArrowLeft', (index + count - 1) % count],
-      ['ArrowRight', (index + 1) % count],
-      ['Home', 0],
-      ['End', count - 1],
-      [' ', index],
-    ]);
+    const shortcuts = {
+      ArrowLeft: (index + count - 1) % count,
+      ArrowRight: (index + 1) % count,
+      Home: 0,
+      End: count - 1,
+      ' ': index,
+    };
     tab.addEventListener('keydown', event => {
-      if (modified(event) || !keys.has(event.key)) return;
+      const destination = shortcuts[event.key];
+      if (modified(event) || !Number.isInteger(destination)) return;
       event.preventDefault();
-      activate(keys.get(event.key));
+      activate(destination);
     });
   });
 
@@ -136,19 +134,28 @@ function setupTabs() {
   });
 
   followLink();
-  // Reveal the panel before native scroll restoration. A hash change may follow.
+  // Back and Forward can fire both events for one navigation.
   window.addEventListener('popstate', followLink);
   window.addEventListener('hashchange', () => {
     if (location.hash !== displayedHash) followLink();
   });
 }
 
-// The HTML stays readable without JavaScript and omits the literal address.
+function setupFigure() {
+  const details = document.querySelector('.julia details');
+  const note = details.querySelector('.figure-note');
+  details.addEventListener('toggle', () => {
+    if (details.open) note.scrollIntoView({ block: 'nearest' });
+  });
+}
+
+// Keep a readable, non-clickable fallback in the HTML.
 function setupEmail() {
   const email = document.querySelector('.email');
   email.textContent = email.textContent.replace(' [at] ', '@').replaceAll(' [dot] ', '.');
 }
 
-setupEmail();
 setupTabs();
 setupTheme();
+setupFigure();
+setupEmail();

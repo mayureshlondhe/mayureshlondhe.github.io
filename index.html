@@ -8,44 +8,39 @@
     <title>Mayuresh Londhe</title>
 
     <meta name="description"
-          content="Mayuresh Londhe, TÜBİTAK Postdoctoral Fellow at Sabancı University. Research in complex analysis, holomorphic dynamics, arithmetic equidistribution, and potential theory.">
+          content="Mayuresh Londhe, TÜBİTAK Postdoctoral Fellow at Sabancı University. Research in several complex variables, holomorphic dynamics, and (pluri)potential theory, with applications to arithmetic problems.">
     <meta name="author" content="Mayuresh Londhe">
 
     <link rel="icon" href="assets/favicon.svg">
-
     <link rel="canonical" href="https://mayureshlondhe.github.io/">
+
     <meta property="og:url" content="https://mayureshlondhe.github.io/">
     <meta property="og:site_name" content="Mayuresh Londhe">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Mayuresh Londhe">
     <meta property="og:description"
-          content="TÜBİTAK Postdoctoral Fellow at Sabancı University working in complex analysis, holomorphic dynamics, arithmetic equidistribution, and potential theory.">
-
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Mayuresh Londhe">
-    <meta name="twitter:description"
-          content="TÜBİTAK Postdoctoral Fellow at Sabancı University working in complex analysis, holomorphic dynamics, arithmetic equidistribution, and potential theory.">
-
+          content="TÜBİTAK Postdoctoral Fellow at Sabancı University working in several complex variables, holomorphic dynamics, and (pluri)potential theory, with applications to arithmetic problems.">
     <meta property="og:image" content="https://mayureshlondhe.github.io/assets/social.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="The name Mayuresh Londhe beside a Julia set">
-    <meta name="twitter:image" content="https://mayureshlondhe.github.io/assets/social.jpg">
-    <meta name="twitter:image:alt" content="The name Mayuresh Londhe beside a Julia set">
+    <meta name="twitter:card" content="summary_large_image">
 
     <meta name="theme-color" content="#ffffff">
     <script>
-      // Apply the preferred theme before loading the stylesheet.
+      // Apply the theme before the stylesheet loads to avoid a flash of the wrong color.
       (() => {
         const root = document.documentElement;
+        let dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
         try {
-          const value = localStorage.getItem('theme');
-          if (value === 'light' || value === 'dark') root.dataset.theme = value;
+          const theme = localStorage.getItem('theme');
+          if (theme === 'light' || theme === 'dark') {
+            root.dataset.theme = theme;
+            dark = theme === 'dark';
+          }
         } catch {
-          // Use the system preference when storage is unavailable.
+          // Use the system preference if storage is unavailable.
         }
-        const preference = root.dataset.theme;
-        const dark = preference ? preference === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
         root.classList.toggle('dark', dark);
       })();
     </script>
@@ -55,24 +50,24 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "Mayuresh Londhe",
-        "url": "https://mayureshlondhe.github.io/"
-      }
-    </script>
-
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Mayuresh Londhe",
-        "url": "https://mayureshlondhe.github.io/",
-        "jobTitle": "TÜBİTAK Postdoctoral Fellow",
-        "worksFor": {
-          "@type": "Organization",
-          "name": "Sabancı University"
-        },
-        "description": "Mayuresh Londhe studies complex analysis in one and several variables, holomorphic dynamics, arithmetic equidistribution, and potential theory."
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "Mayuresh Londhe",
+            "url": "https://mayureshlondhe.github.io/"
+          },
+          {
+            "@type": "Person",
+            "name": "Mayuresh Londhe",
+            "url": "https://mayureshlondhe.github.io/",
+            "jobTitle": "TÜBİTAK Postdoctoral Fellow",
+            "worksFor": {
+              "@type": "Organization",
+              "name": "Sabancı University"
+            },
+            "description": "Mayuresh Londhe studies several complex variables, holomorphic dynamics, and (pluri)potential theory, with applications to arithmetic problems."
+          }
+        ]
       }
     </script>
   </head>
@@ -108,7 +103,7 @@
       <section id="home" class="panel wrap" aria-labelledby="name">
         <div class="bio">
           <h1 id="name">Mayuresh Londhe</h1>
-          <p class="introduction">
+          <p>
             I am a TÜBİTAK Postdoctoral Fellow at
             <a href="https://www.sabanciuniv.edu/en" target="_blank" rel="noopener noreferrer">Sabancı University</a>.
           </p>
@@ -122,27 +117,31 @@
             <a href="https://math.iisc.ac.in/~bharali/" target="_blank" rel="noopener noreferrer">Prof.&nbsp;Gautam Bharali</a>.
           </p>
 
-          <section class="interests" aria-labelledby="interests-label">
-            <strong id="interests-label">Research interests</strong>
-            <p>Complex analysis in one and several variables, holomorphic dynamics,
-              arithmetic equidistribution, and potential theory.</p>
+          <section aria-labelledby="interests-label">
+            <h2 id="interests-label">Research interests</h2>
+            <p>
+              Several complex variables, holomorphic dynamics, and (pluri)potential theory,
+              with applications to arithmetic problems.
+            </p>
           </section>
 
-          <address id="contact" aria-labelledby="contact-label">
-            <strong id="contact-label">Contact</strong>
-            <p>
-              Faculty of Engineering and Natural Sciences<br>
-              Sabanci University<br>
-              Istanbul, Turkey
-            </p>
-            <span class="email-row">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="2" y="4.5" width="20" height="15" rx="2.5"/>
-                <path d="m3 6 8 6a1.7 1.7 0 0 0 2 0l8-6"/>
-              </svg>
-              <span class="email">mayuresh.londhe [at] sabanciuniv [dot] edu</span>
-            </span>
-          </address>
+          <section id="contact" aria-labelledby="contact-label">
+            <h2 id="contact-label">Contact</h2>
+            <address>
+              <p>
+                Faculty of Engineering and Natural Sciences<br>
+                Sabancı University<br>
+                Istanbul, Turkey
+              </p>
+              <span class="email-row">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="2" y="4.5" width="20" height="15" rx="2.5"/>
+                  <path d="m3 6 8 6a1.7 1.7 0 0 0 2 0l8-6"/>
+                </svg>
+                <span class="email">mayuresh.londhe [at] sabanciuniv [dot] edu</span>
+              </span>
+            </address>
+          </section>
         </div>
 
         <figure class="julia">
@@ -165,28 +164,49 @@
             >
           </div>
           <figcaption>
-            Julia set of
-            <span class="formula"><i>f</i>(<i>z</i>) = <i>z</i>² + 0.32 + 0.043<i>i</i></span>
+            <details>
+              <summary>
+                About this figure
+                <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M3.5 6 8 10.5 12.5 6"/>
+                </svg>
+              </summary>
+              <div class="figure-note">
+                <p>
+                  The blue fractal boundary is the Julia set of
+                  <span class="formula"><i>z</i>² + 0.32 + 0.043<i>i</i>.</span>
+                </p>
+                <p>
+                  It separates points with bounded orbits from those that escape to infinity.
+                  Each smooth curve joins points with the same escape rate.
+                </p>
+              </div>
+            </details>
           </figcaption>
         </figure>
       </section>
 
-      <!-- Add new papers first. Numbering is automatic.
-           Replace a paper’s status paragraph with its citation and links on acceptance. -->
+      <!-- Publications -->
       <section id="publications" class="panel wrap" aria-labelledby="heading-publications">
         <h2 id="heading-publications">Publications &amp; preprints</h2>
+        <ul class="author-links" aria-label="Author profiles">
+          <li>
+            <a href="https://www.semanticscholar.org/author/Mayuresh-Londhe/1612388719" target="_blank" rel="noopener noreferrer">Semantic Scholar</a>
+          </li>
+          <li>
+            <a href="https://mathscinet.ams.org/mathscinet/author?authorId=1483122" target="_blank" rel="noopener noreferrer">MathSciNet</a>
+          </li>
+        </ul>
+
+        <!-- Add new papers first. The browser numbers them in reverse order. -->
         <ol id="papers" class="entries" reversed>
           <li>
             <cite>Arithmetic probability measures</cite>
             <p>
               Submitted
               <span class="paper-links">
-                <a
-                  href="https://arxiv.org/abs/2609.03939"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="arXiv:2609.03939 — Arithmetic probability measures"
-                >arXiv:2609.03939</a>
+                <a href="https://arxiv.org/abs/2609.03939" target="_blank" rel="noopener noreferrer"
+                   aria-label="arXiv:2609.03939 — Arithmetic probability measures">arXiv:2609.03939</a>
               </span>
             </p>
           </li>
@@ -196,13 +216,9 @@
             <span class="author">with Norm Levenberg</span>
             <p>
               Submitted · expands on part of
-              <a
-                href="https://arxiv.org/abs/2504.11599"
-                target="_blank"
-                rel="noopener noreferrer"
-                title="arXiv:2504.11599 — Equidistribution of the conjugates of algebraic units"
-                aria-label="arXiv:2504.11599 — Equidistribution of the conjugates of algebraic units"
-              >arXiv:2504.11599</a>
+              <a href="https://arxiv.org/abs/2504.11599" target="_blank" rel="noopener noreferrer"
+                 title="arXiv:2504.11599 — Equidistribution of the conjugates of algebraic units"
+                 aria-label="arXiv:2504.11599 — Equidistribution of the conjugates of algebraic units">arXiv:2504.11599</a>
             </p>
           </li>
 
@@ -211,13 +227,9 @@
             <span class="author">with Norm Levenberg</span>
             <p>
               <i>Journal of Geometric Analysis</i> (to appear) · expands on part of
-              <a
-                href="https://arxiv.org/abs/2504.11599"
-                target="_blank"
-                rel="noopener noreferrer"
-                title="arXiv:2504.11599 — Equidistribution of the conjugates of algebraic units"
-                aria-label="arXiv:2504.11599 — Equidistribution of the conjugates of algebraic units"
-              >arXiv:2504.11599</a>
+              <a href="https://arxiv.org/abs/2504.11599" target="_blank" rel="noopener noreferrer"
+                 title="arXiv:2504.11599 — Equidistribution of the conjugates of algebraic units"
+                 aria-label="arXiv:2504.11599 — Equidistribution of the conjugates of algebraic units">arXiv:2504.11599</a>
             </p>
           </li>
 
@@ -227,19 +239,11 @@
             <p>
               <i>Potential Analysis</i> 64 (2026), no. 1, Paper No. 2, 18 pp.
               <span class="paper-links">
-                <a
-                  href="https://doi.org/10.1007/s11118-025-10262-9"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title="DOI: 10.1007/s11118-025-10262-9"
-                  aria-label="DOI for Around Fekete&#x27;s theorem"
-                >DOI</a>
-                <a
-                  href="https://arxiv.org/abs/2404.06446"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="arXiv:2404.06446 — Around Fekete&#x27;s theorem"
-                >arXiv:2404.06446</a>
+                <a href="https://doi.org/10.1007/s11118-025-10262-9" target="_blank" rel="noopener noreferrer"
+                   title="DOI: 10.1007/s11118-025-10262-9"
+                   aria-label="DOI for Around Fekete's theorem">DOI</a>
+                <a href="https://arxiv.org/abs/2404.06446" target="_blank" rel="noopener noreferrer"
+                   aria-label="arXiv:2404.06446 — Around Fekete's theorem">arXiv:2404.06446</a>
               </span>
             </p>
           </li>
@@ -249,19 +253,11 @@
             <p>
               <i>Annales Fennici Mathematici</i> 49 (2024), no. 2, 695–712.
               <span class="paper-links">
-                <a
-                  href="https://doi.org/10.54330/afm.152565"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title="DOI: 10.54330/afm.152565"
-                  aria-label="DOI for Ergodicity in the dynamics of holomorphic correspondences"
-                >DOI</a>
-                <a
-                  href="https://arxiv.org/abs/2301.06688"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="arXiv:2301.06688 — Ergodicity in the dynamics of holomorphic correspondences"
-                >arXiv:2301.06688</a>
+                <a href="https://doi.org/10.54330/afm.152565" target="_blank" rel="noopener noreferrer"
+                   title="DOI: 10.54330/afm.152565"
+                   aria-label="DOI for Ergodicity in the dynamics of holomorphic correspondences">DOI</a>
+                <a href="https://arxiv.org/abs/2301.06688" target="_blank" rel="noopener noreferrer"
+                   aria-label="arXiv:2301.06688 — Ergodicity in the dynamics of holomorphic correspondences">arXiv:2301.06688</a>
               </span>
             </p>
           </li>
@@ -271,19 +267,11 @@
             <p>
               <i>Indiana University Mathematics Journal</i> 71 (2022), no. 3, 1131–1154.
               <span class="paper-links">
-                <a
-                  href="https://doi.org/10.1512/iumj.2022.71.9753"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title="DOI: 10.1512/iumj.2022.71.9753"
-                  aria-label="DOI for Recurrence in the dynamics of meromorphic correspondences &amp; holomorphic semigroups"
-                >DOI</a>
-                <a
-                  href="https://arxiv.org/abs/2105.01012"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="arXiv:2105.01012 — Recurrence in the dynamics of meromorphic correspondences &amp; holomorphic semigroups"
-                >arXiv:2105.01012</a>
+                <a href="https://doi.org/10.1512/iumj.2022.71.9753" target="_blank" rel="noopener noreferrer"
+                   title="DOI: 10.1512/iumj.2022.71.9753"
+                   aria-label="DOI for Recurrence in the dynamics of meromorphic correspondences &amp; holomorphic semigroups">DOI</a>
+                <a href="https://arxiv.org/abs/2105.01012" target="_blank" rel="noopener noreferrer"
+                   aria-label="arXiv:2105.01012 — Recurrence in the dynamics of meromorphic correspondences &amp; holomorphic semigroups">arXiv:2105.01012</a>
               </span>
             </p>
           </li>
@@ -294,19 +282,11 @@
             <p>
               <i>Journal of Geometric Analysis</i> 32 (2022), no. 2, Paper No. 70, 27 pp.
               <span class="paper-links">
-                <a
-                  href="https://doi.org/10.1007/s12220-021-00833-8"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title="DOI: 10.1007/s12220-021-00833-8"
-                  aria-label="DOI for On a spectral version of Cartan&#x27;s theorem"
-                >DOI</a>
-                <a
-                  href="https://arxiv.org/abs/2105.11284"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="arXiv:2105.11284 — On a spectral version of Cartan&#x27;s theorem"
-                >arXiv:2105.11284</a>
+                <a href="https://doi.org/10.1007/s12220-021-00833-8" target="_blank" rel="noopener noreferrer"
+                   title="DOI: 10.1007/s12220-021-00833-8"
+                   aria-label="DOI for On a spectral version of Cartan's theorem">DOI</a>
+                <a href="https://arxiv.org/abs/2105.11284" target="_blank" rel="noopener noreferrer"
+                   aria-label="arXiv:2105.11284 — On a spectral version of Cartan's theorem">arXiv:2105.11284</a>
               </span>
             </p>
           </li>
@@ -316,19 +296,11 @@
             <p>
               <i>Journal d’Analyse Mathématique</i> 147 (2022), no. 1, 165–200.
               <span class="paper-links">
-                <a
-                  href="https://doi.org/10.1007/s11854-022-0216-5"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title="DOI: 10.1007/s11854-022-0216-5"
-                  aria-label="DOI for Dynamics of polynomial semigroups: measures, potentials, and external fields"
-                >DOI</a>
-                <a
-                  href="https://arxiv.org/abs/2004.02792"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="arXiv:2004.02792 — Dynamics of polynomial semigroups: measures, potentials, and external fields"
-                >arXiv:2004.02792</a>
+                <a href="https://doi.org/10.1007/s11854-022-0216-5" target="_blank" rel="noopener noreferrer"
+                   title="DOI: 10.1007/s11854-022-0216-5"
+                   aria-label="DOI for Dynamics of polynomial semigroups: measures, potentials, and external fields">DOI</a>
+                <a href="https://arxiv.org/abs/2004.02792" target="_blank" rel="noopener noreferrer"
+                   aria-label="arXiv:2004.02792 — Dynamics of polynomial semigroups: measures, potentials, and external fields">arXiv:2004.02792</a>
               </span>
             </p>
           </li>
@@ -343,31 +315,31 @@
         <dl class="entries" aria-labelledby="school-1">
           <div>
             <dt>Spring 2025</dt>
-            <dd>Calculus III <bdi class="course-code">(M 311)</bdi></dd>
+            <dd>Calculus III (M&nbsp;311)</dd>
           </div>
           <div>
             <dt>Fall 2024</dt>
-            <dd>Linear Algebra &amp; Applications <bdi class="course-code">(M 301)</bdi></dd>
+            <dd>Linear Algebra &amp; Applications (M&nbsp;301)</dd>
           </div>
           <div>
             <dt>Spring 2024</dt>
-            <dd>Calculus II <bdi class="course-code">(M 212)</bdi></dd>
+            <dd>Calculus II (M&nbsp;212)</dd>
           </div>
           <div>
             <dt>Spring 2024</dt>
-            <dd>Honors Elementary Complex Variables <bdi class="course-code">(S 415)</bdi></dd>
+            <dd>Honors Elementary Complex Variables (S&nbsp;415)</dd>
           </div>
           <div>
             <dt>Fall 2023</dt>
-            <dd>Calculus I <bdi class="course-code">(M 211)</bdi></dd>
+            <dd>Calculus I (M&nbsp;211)</dd>
           </div>
           <div>
             <dt>Spring 2023</dt>
-            <dd>Calculus II <bdi class="course-code">(M 212)</bdi></dd>
+            <dd>Calculus II (M&nbsp;212)</dd>
           </div>
           <div>
             <dt>Fall 2022</dt>
-            <dd>Brief Survey of Calculus 1 <bdi class="course-code">(M 119)</bdi></dd>
+            <dd>Brief Survey of Calculus 1 (M&nbsp;119)</dd>
           </div>
         </dl>
 
@@ -392,7 +364,7 @@
         </dl>
       </section>
 
-      <!-- Talks: use class="break" to add space before each previous year. -->
+      <!-- Talks -->
       <section id="talks" class="panel wrap" aria-labelledby="heading-talks">
         <h2 id="heading-talks">Invited talks</h2>
 
@@ -406,10 +378,10 @@
           width="864"
           height="486"
           loading="lazy"
-          decoding="async"
           alt="Mayuresh Londhe lecturing on arithmetic probability measures at Nesin Mathematics Village"
         >
 
+        <!-- Add class="break" to the first entry of each earlier year. -->
         <dl class="entries" id="talks-list">
           <div>
             <dt>Dec 2026</dt>

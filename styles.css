@@ -6,14 +6,14 @@
   --text: #40444c;
   --secondary: #606570;
   --hairline: #e1e6ee;
-  --blue: #244ed0;
+  --blue: #3359ac;
   --header: 84px;
   --tab-height: max(46px, 1.55rem);
   --sans: "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
   --heading: "Avenir Next", var(--sans);
   --entry-size: 1.0625rem;
   --detail-size: .9375rem;
-  --caption-size: .875rem;
+  --contact-size: 1rem;
 }
 
 :root.dark {
@@ -32,8 +32,8 @@
 }
 
 html {
-  /* Leave room for two navigation rows when following a bookmark. */
-  scroll-padding-top: max(var(--header), 2 * var(--tab-height));
+  /* Leave room for two navigation rows when text is enlarged. */
+  scroll-padding-top: calc(2 * var(--tab-height));
   scrollbar-gutter: stable;
 }
 
@@ -77,7 +77,7 @@ button {
   outline: none;
 }
 
-.panel:focus-visible :is(h1, h2) {
+.panel:focus-visible h1, .panel:focus-visible > h2 {
   outline: 2px solid var(--blue);
   outline-offset: 4px;
 }
@@ -133,10 +133,6 @@ header {
   justify-content: flex-end;
 }
 
-nav a:hover, nav a[aria-selected="true"], .theme:hover {
-  color: var(--blue);
-}
-
 /* Allow a second row when a reader enlarges the text. */
 nav {
   min-width: 0;
@@ -147,21 +143,24 @@ nav {
   column-gap: clamp(22px, 2.6vw, 36px);
 }
 
-nav a[aria-selected="true"] {
-  text-decoration: underline;
-  text-underline-offset: .42em;
-  text-decoration-thickness: .1em;
-  text-decoration-skip-ink: none;
-}
-
 nav a {
   display: flex;
   align-items: center;
   min-height: var(--tab-height);
   color: var(--text);
-  font-size: 1rem;
   letter-spacing: -.008em;
   font-weight: 500;
+}
+
+nav a:hover, nav a[aria-selected="true"], .theme:hover {
+  color: var(--blue);
+}
+
+nav a[aria-selected="true"] {
+  text-decoration: underline;
+  text-underline-offset: .42em;
+  text-decoration-thickness: .1em;
+  text-decoration-skip-ink: none;
 }
 
 .theme {
@@ -179,8 +178,7 @@ nav a {
   height: 20px;
 }
 
-/* Profile */
-/* Keep the outer Julia curves visible up to the viewport edge. */
+/* Shared page layout */
 main {
   overflow-x: clip;
 }
@@ -189,25 +187,29 @@ main {
   padding: clamp(22px, 2.5vw, 34px) 0 36px;
 }
 
-h1, h2 {
+h1, .panel > h2, h3 {
   color: var(--ink);
   font-family: var(--heading);
+}
+
+h1, .panel > h2 {
   line-height: 1.12;
   font-weight: 600;
 }
 
 h1 {
-  font-size: clamp(2rem, 6vw, 3rem);
-  letter-spacing: -.04em;
+  font-size: clamp(1.875rem, 7.7vw, 2.125rem);
+  letter-spacing: -.033em;
   margin-left: -.048em;
 }
 
-h2 {
+.panel > h2 {
   font-size: clamp(1.75rem, 2.5vw, 1.875rem);
   letter-spacing: -.03em;
   margin-bottom: 20px;
 }
 
+/* Biography and contact */
 #home {
   display: grid;
   grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
@@ -230,35 +232,27 @@ h2 {
 
 .bio > p {
   max-width: 56ch;
-}
-
-.introduction {
-  margin-top: 16px;
-}
-
-.bio > p + p {
   margin-top: 12px;
 }
 
-.interests, #contact {
-  margin-top: 28px;
+.bio h1 + p {
+  margin-top: 16px;
 }
 
-#contact {
-  font-style: normal;
-  color: var(--secondary);
-  font-size: 1rem;
-  line-height: 1.5;
-}
-
-#interests-label, #contact-label {
-  display: block;
-  font-size: 1rem;
-  line-height: 1.5;
-  margin-bottom: 5px;
+.bio h2 {
+  margin: 28px 0 5px;
   color: var(--ink);
+  font-size: var(--contact-size);
   font-weight: 600;
+  line-height: 1.5;
   letter-spacing: -.015em;
+}
+
+address {
+  color: var(--secondary);
+  font-style: normal;
+  font-size: var(--contact-size);
+  line-height: 1.5;
 }
 
 .email-row {
@@ -290,7 +284,7 @@ main a:is(:hover, :focus-visible) {
   }
 }
 
-/* Let the outer equipotentials pass behind the copy without changing the grid. */
+/* Julia set. The outer curves extend behind the biography. */
 .bio, .julia figcaption {
   position: relative;
   z-index: 1;
@@ -313,7 +307,7 @@ main a:is(:hover, :focus-visible) {
   top: -33.333333%;
   width: 300%;
   height: auto;
-  filter: saturate(.88);
+  filter: saturate(.8);
 }
 
 .dark .julia img {
@@ -322,18 +316,80 @@ main a:is(:hover, :focus-visible) {
 
 figcaption {
   margin-top: 6px;
-  font-size: var(--caption-size);
+  font-size: .8125rem;
   color: var(--secondary);
 }
 
-.formula {
-  display: inline-block;
-  font-family: Georgia, "Times New Roman", serif;
-  margin-left: 2px;
-  font-size: 1.075em;
+.julia summary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  margin-inline: auto;
+  cursor: pointer;
+  list-style: none;
 }
 
-/* Research, teaching and talks */
+.julia summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Expand the tap area without adding space around the caption. */
+.julia summary::before {
+  content: "";
+  position: absolute;
+  inset: -12px -10px;
+}
+
+.julia summary .icon {
+  width: 12px;
+  height: 12px;
+  stroke-width: 1.5;
+}
+
+.julia details[open] .icon {
+  transform: rotate(180deg);
+}
+
+.julia details[open] summary {
+  color: var(--ink);
+}
+
+.julia summary:is(:hover, :focus-visible) {
+  color: var(--blue);
+}
+
+.figure-note {
+  max-width: 23rem;
+  margin-inline: auto;
+  padding-top: 10px;
+  scroll-margin-bottom: 8px;
+  font-size: .875rem;
+  line-height: 1.5;
+  color: var(--text);
+  text-wrap: pretty;
+}
+
+.formula {
+  display: block;
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.0625rem;
+  margin: 2px 0 6px;
+}
+
+/* Keep the desktop figure still when expanding the note. Without tabs,
+   leave the note in flow so it cannot overlap the following section. */
+@media (min-width: 801px) {
+  #home[role="tabpanel"] .figure-note {
+    position: absolute;
+    inset-inline: 0;
+    padding-bottom: 2rem;
+  }
+}
+
+/* Shared list layout */
 .entries {
   padding: 0;
   line-height: 1.36;
@@ -348,10 +404,59 @@ dl.entries > div {
   padding-block: 6px;
 }
 
+cite, dd {
+  color: var(--ink);
+  font-weight: 500;
+  font-size: var(--entry-size);
+  letter-spacing: -.01em;
+  font-style: normal;
+}
+
+dt, .author, #papers p, dd span {
+  font-size: var(--detail-size);
+  font-weight: 400;
+  color: var(--secondary);
+}
+
+dt, #papers li::marker {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Publications and author profiles */
+#heading-publications {
+  margin-bottom: 12px;
+}
+
+.author-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.author-links a {
+  display: block;
+  padding: 6px 12px;
+  border: 1px solid var(--hairline);
+  border-color: color-mix(in srgb, var(--blue) 28%, var(--paper));
+  border-radius: 5px;
+  font-size: .875rem;
+  line-height: 1.4;
+}
+
+.author-links a:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--blue) 7%, var(--paper));
+  border-color: var(--blue);
+  text-decoration: none;
+}
+
 #papers {
   padding-inline-start: 1.27rem;
 }
 
+/* Allow for a second digit once the list reaches ten papers. */
 #papers:has(> li:nth-child(10)) {
   padding-inline-start: 1.85rem;
 }
@@ -364,29 +469,6 @@ dl.entries > div {
 #papers li::marker {
   color: var(--secondary);
   font-size: var(--detail-size);
-  font-variant-numeric: tabular-nums;
-}
-
-#talks .break {
-  margin-top: 6px;
-}
-
-cite, dd {
-  color: var(--ink);
-  font-weight: 500;
-  font-size: var(--entry-size);
-  letter-spacing: -.01em;
-  font-style: normal;
-}
-
-dt, .author, li p, dd span {
-  font-size: var(--detail-size);
-  font-weight: 400;
-  color: var(--secondary);
-}
-
-dt {
-  font-variant-numeric: tabular-nums;
 }
 
 .author {
@@ -394,7 +476,7 @@ dt {
   margin-left: 6px;
 }
 
-li p {
+#papers p {
   margin-top: 2px;
 }
 
@@ -419,14 +501,13 @@ li p {
   inset: -4px -3px;
 }
 
+/* Teaching */
 h3 {
   margin: 20px 0 7px;
-  font-family: var(--heading);
   font-size: 1.125rem;
   font-weight: 500;
   line-height: 1.35;
   letter-spacing: -.018em;
-  color: var(--ink);
 }
 
 #teaching h3 span {
@@ -435,7 +516,7 @@ h3 {
 }
 
 #teaching h3 span::before {
-  content: "· ";
+  content: "· " / "";
 }
 
 dl + h3 {
@@ -444,8 +525,9 @@ dl + h3 {
   padding-top: 17px;
 }
 
-.course-code {
-  white-space: nowrap;
+/* Talks */
+#talks .break {
+  margin-top: 6px;
 }
 
 #talks dd {
@@ -496,7 +578,6 @@ dl + h3 {
   :root {
     --header: 65px;
     --detail-size: .875rem;
-    --caption-size: .8125rem;
   }
 
   .wrap {
@@ -504,7 +585,7 @@ dl + h3 {
   }
 
   .tabs {
-    column-gap: clamp(18px, 3.5vw, 28px);
+    column-gap: 3.5vw;
   }
 
   .theme {
@@ -517,23 +598,19 @@ dl + h3 {
     padding: 18px 0 36px;
   }
 
-  h1 {
-    font-size: clamp(2rem, 10.4vw, 3rem);
-  }
-
   .julia {
     grid-area: 1 / 1;
-    width: 100%;
   }
 
   .julia-plot {
-    width: min(56vw, 246px);
+    width: 246px;
     margin-inline: auto;
   }
 
   .julia img {
-    -webkit-mask-image: linear-gradient(transparent 16%, black 25%, black 79%, transparent 88%);
-    mask-image: linear-gradient(transparent 16%, black 25%, black 79%, transparent 88%);
+    --fade: linear-gradient(transparent 16%, black 25%, black 79%, transparent 88%);
+    -webkit-mask-image: var(--fade);
+    mask-image: var(--fade);
   }
 
   figcaption {
@@ -553,13 +630,16 @@ dl + h3 {
   }
 }
 
-@media (max-width: 560px) {
-  .lecture {
-    margin-bottom: 14px;
+@media (max-width: 700px) {
+  .author-links a {
+    padding-block: 8px;
   }
+}
 
+@media (max-width: 560px) {
   :root {
     --header: 59px;
+    --contact-size: .9375rem;
   }
 
   .wrap {
@@ -602,22 +682,25 @@ dl + h3 {
     font-size: 1rem;
   }
 
-  .interests, #contact {
+  .bio h2 {
     margin-top: 22px;
   }
 
-  #interests-label, #contact-label, #contact {
-    font-size: .9375rem;
-  }
-
-  h2 {
+  .panel > h2 {
     margin-bottom: 15px;
   }
 
   dl.entries > div {
+    padding-block: 7px;
+  }
+
+  #talks .entries > div {
     grid-template-columns: minmax(0, 1fr);
     gap: 2px;
-    padding-block: 7px;
+  }
+
+  .lecture {
+    margin-bottom: 14px;
   }
 
   cite {
@@ -647,16 +730,16 @@ dl + h3 {
 }
 
 @media (max-width: 350px) {
-  h2 {
+  :root {
+    --contact-size: .875rem;
+  }
+
+  .panel > h2 {
     font-size: clamp(1.625rem, 8vw, 1.75rem);
   }
 
   .top {
     width: 94%;
-  }
-
-  #interests-label, #contact-label, #contact {
-    font-size: .875rem;
   }
 
   .theme {
@@ -688,10 +771,9 @@ dl + h3 {
 
   .entries > * {
     break-inside: avoid;
-    padding-block: 5px;
   }
 
-  h2, h3 {
+  h1, h2, h3 {
     break-after: avoid;
   }
 }
